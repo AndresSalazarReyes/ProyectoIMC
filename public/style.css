@@ -1,0 +1,193 @@
+/* ====== Tema pastel minimalista ====== */
+:root{
+  --bg: #f8fafc;                 /* gris muy claro */
+  --card: #ffffff;               /* blanco para contenedores */
+  --text: #0f172a;               /* gris azulado oscuro */
+  --muted: #64748b;              /* texto secundario */
+  --primary: #a78bfa;            /* lavanda pastel */
+  --primary-strong: #5cc8f6;     /* lavanda un poco más fuerte */
+  --accent: #cff4fb;             /* rosa pastel muy suave */
+  --ring: rgba(139, 250, 189, 0.45); /* foco accesible */
+  --border: #e5e7eb;             /* borde sutil */
+  --row-alt: #faf5ff;            /* fila alterna muy suave */
+  --success: #bbf7d0;            /* verde menta claro */
+}
+
+/* Reset suave */
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, var(--accent) 0%, transparent 40%),
+    radial-gradient(1200px 600px at 110% 10%, #c7d2fe 0%, transparent 40%),
+    var(--bg);
+  line-height:1.5;
+}
+
+/* Contenedor principal */
+body > *{
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+h1,h2{
+  font-weight: 700;
+  letter-spacing: .2px;
+  margin: 1.25rem 0 .75rem;
+}
+h1{
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  background: linear-gradient(90deg, var(--primary-strong), #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h2{
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--muted);
+}
+
+/* Tarjeta para el formulario */
+form#formPaciente{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+  display: grid;
+  gap: .75rem;
+  margin-top:.5rem;
+}
+
+/* Grid responsive de inputs */
+@media (min-width: 640px){
+  form#formPaciente{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .85rem;
+  }
+  form#formPaciente button{
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* Inputs y selects */
+input, select, button{
+  font: inherit;
+}
+input, select{
+  width: 100%;
+  padding: .7rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .05s ease;
+  outline: none;
+}
+input::placeholder{
+  color: #9aa3b2;
+}
+input:focus, select:focus{
+  border-color: var(--primary-strong);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* Botón pastel */
+button[type="submit"]{
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: .8rem 1.1rem;
+  background: linear-gradient(180deg, var(--primary), var(--primary-strong));
+  color: white;
+  font-weight: 600;
+  letter-spacing: .2px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(139, 92, 246, .25);
+  transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+}
+button[type="submit"]:hover{
+  filter: brightness(1.03);
+  box-shadow: 0 12px 22px rgba(139, 92, 246, .28);
+}
+button[type="submit"]:active{
+  transform: translateY(1px);
+}
+
+/* Tabla */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+  margin: .75rem 0 2rem;
+}
+table[border]{
+  /* anula el atributo HTML border="1" */
+  border: 1px solid var(--border) !important;
+}
+thead{
+  background: linear-gradient(90deg, #ede9fe, #dbeafe);
+}
+th, td{
+  text-align: left;
+  padding: .85rem .9rem;
+  border-bottom: 1px solid var(--border);
+  font-size: .95rem;
+}
+th{
+  font-weight: 700;
+  color: #334155;
+}
+tbody tr:nth-child(even){
+  background: var(--row-alt);
+}
+tbody tr:hover{
+  background: #eef2ff;
+  transition: background .2s ease;
+}
+
+/* Chips suaves para datos numéricos (opcional) */
+td:nth-child(5),
+td:nth-child(6),
+td:nth-child(8){
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estado de “éxito” temporal para filas nuevas (puedes añadir una clase .new en JS) */
+tr.new{
+  animation: flash 2.2s ease-out 1;
+}
+@keyframes flash{
+  0%{ background: var(--success); }
+  100%{ background: transparent; }
+}
+
+/* Espaciado final */
+body::after{
+  content:"";
+  display:block;
+  height: 24px;
+}
+
+/* Modo oscuro preferido del sistema (ligero ajuste) */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #0b1220;
+    --card: #0f172a;
+    --text: #e5e7eb;
+    --muted: #cbd5e1;
+    --border: #1f2937;
+    --row-alt: #111827;
+  }
+  button[type="submit"]{
+    box-shadow: 0 8px 18px rgba(139, 92, 246, .35);
+  }
+}

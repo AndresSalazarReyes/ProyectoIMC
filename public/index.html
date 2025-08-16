@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora IMC - PostgreSQL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Registro de Pacientes - IMC</h1>
+    <form id="formPaciente">
+        <input type="text" id="cedula" placeholder="Cédula" required>
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="text" id="apellido" placeholder="Apellido" required>
+        <input type="number" id="edad" placeholder="Edad" required>
+        <input type="number" step="0.01" id="peso" placeholder="Peso (kg)" required>
+        <input type="number" step="0.01" id="altura" placeholder="Altura (m)" required>
+        <select id="genero" required>
+            <option value="">Seleccione género</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+        </select>
+        <button type="submit">Registrar</button>
+    </form>
+
+    <h2>Pacientes Registrados</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Cédula</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Edad</th>
+                <th>Peso</th>
+                <th>Altura</th>
+                <th>Género</th>
+                <th>IMC</th>
+                <th>Categoría IMC</th>
+            </tr>
+        </thead>
+        <tbody id="tablaPacientes"></tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>
